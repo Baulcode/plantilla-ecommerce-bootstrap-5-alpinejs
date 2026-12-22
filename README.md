@@ -1,58 +1,129 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Plantilla ecommerce Bootstrap 5 y Alpine.js gratis para crear una tienda online
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Tres plantillas de tienda online listas para usar con **Bootstrap 5**, **Alpine.js** y **Laravel**:
+**Lienzo** (moda), **Voltaje** (tecnología) y **Rama** (hogar). Las tres incluyen portada, catálogo con
+filtros, ficha de producto, carrito lateral y checkout que guarda los pedidos en la base de datos.
 
-## About Laravel
+![Plantilla ecommerce Bootstrap 5 y Alpine.js: tres diseños de tienda online](docs/img/portada-plantilla-ecommerce-bootstrap-5-alpinejs.jpg)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Plantillas
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Lienzo: moda y ropa (`/moda`)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Portada editorial, imágenes verticales grandes y selector de tallas.
 
-## Learning Laravel
+| Portada | Catálogo | Producto |
+|---|---|---|
+| ![Portada de la plantilla ecommerce de moda Lienzo](docs/img/plantilla-moda-inicio.jpg) | ![Catálogo con filtros de la plantilla de moda](docs/img/plantilla-moda-catalogo.jpg) | ![Ficha de un vestido con selector de tallas](docs/img/plantilla-moda-producto.jpg) |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Voltaje: tecnología (`/tecnologia`)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Menú lateral de categorías, ofertas a la vista y ficha técnica en las tarjetas.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Portada | Catálogo | Producto |
+|---|---|---|
+| ![Portada de la plantilla ecommerce de tecnología Voltaje](docs/img/plantilla-tecnologia-inicio.jpg) | ![Catálogo con filtros de la plantilla de tecnología](docs/img/plantilla-tecnologia-catalogo.jpg) | ![Ficha de unos audífonos con especificaciones](docs/img/plantilla-tecnologia-producto.jpg) |
 
-## Agentic Development
+### Rama: hogar y decoración (`/hogar`)
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Mosaico de ambientes, formas redondeadas y selector de acabados.
+
+| Portada | Catálogo | Producto |
+|---|---|---|
+| ![Portada de la plantilla ecommerce de hogar Rama](docs/img/plantilla-hogar-inicio.jpg) | ![Catálogo con filtros de la plantilla de hogar](docs/img/plantilla-hogar-catalogo.jpg) | ![Ficha de un sillón con selector de tapiz](docs/img/plantilla-hogar-producto.jpg) |
+
+## Características
+
+- **Tres diseños** con su propia portada, colores y tipografías, sobre las mismas rutas y componentes.
+- **Carrito con Alpine.js** guardado en `localStorage`, uno por plantilla, con barra de progreso para el envío gratis.
+- **Catálogo** con búsqueda sin tildes, categorías, precio máximo, ofertas y orden, sin recargar la página.
+- **Ficha de producto** con tallas, colores o acabados, cantidad y productos relacionados.
+- **Checkout** con validación de Laravel, transferencia o pago contra entrega (sin pasarela de pago).
+- **Precios seguros**: el servidor lee los precios de la base de datos y descuenta el stock dentro de una transacción.
+- **SEO**: título, descripción y URL canónica por página, Open Graph y datos estructurados `Product`.
+- **Accesible y responsive**: etiquetas, foco visible, navegación con teclado y `prefers-reduced-motion`.
+- **Sin compilar y sin CDN**: Bootstrap, Alpine.js, iconos y fuentes están en `public/vendor`.
+- 24 productos de ejemplo con ilustraciones SVG propias y 14 pruebas con PHPUnit.
+
+## Requisitos
+
+- PHP 8.3 o superior con las extensiones `pdo_sqlite` y `mbstring`
+- Composer
+- SQLite (o MySQL/MariaDB, cambiando `DB_CONNECTION` en `.env`)
+
+No necesitas Node.js.
+
+## Instalación
+
+1. Clona el repositorio:
+   ```bash
+   git clone https://github.com/Baulcode/plantilla-ecommerce-bootstrap-5-alpinejs.git
+   ```
+2. Entra en la carpeta:
+   ```bash
+   cd plantilla-ecommerce-bootstrap-5-alpinejs
+   ```
+3. Instala las dependencias:
+   ```bash
+   composer install
+   ```
+4. Crea el archivo de entorno:
+   ```bash
+   cp .env.example .env
+   ```
+5. Genera la clave de la aplicación:
+   ```bash
+   php artisan key:generate
+   ```
+6. Crea la base de datos SQLite (si no existe):
+   ```bash
+   touch database/database.sqlite
+   ```
+7. Ejecuta las migraciones y carga los productos de ejemplo:
+   ```bash
+   php artisan migrate --seed
+   ```
+8. Arranca el servidor:
+   ```bash
+   php artisan serve
+   ```
+9. Abre `http://127.0.0.1:8000` y elige una plantilla. No hace falta iniciar sesión.
+
+## Uso
+
+| Qué cambiar | Dónde |
+|---|---|
+| Nombre, descripción, envío y moneda | `config/plantillas.php` |
+| Colores, fuentes y esquinas | `public/css/moda.css`, `tecnologia.css`, `hogar.css` |
+| Portada de cada tienda | `resources/views/tienda/inicio/` |
+| Cabecera, pie y carrito | `resources/views/partials/` |
+| Productos | `database/seeders/DatabaseSeeder.php` |
+| Imágenes | `public/img/{plantilla}/` (SVG, JPG o WebP; la ruta va en `productos.imagen`) |
+
+Si cambias la moneda, cambia también `priceCurrency` en `resources/views/tienda/producto.blade.php`.
+
+### Pruebas
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan test
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Librerías incluidas
 
-## Contributing
+<a href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap</a>,
+<a href="https://icons.getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap Icons</a> y
+<a href="https://alpinejs.dev/" target="_blank" rel="noopener noreferrer">Alpine.js</a> (licencia MIT).
+Fuentes Jost, Bodoni Moda, Archivo, Figtree y Young Serif (licencia OFL, en `public/vendor/fuentes`).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Artículos relacionados
 
-## Code of Conduct
+| Artículo | Enlace |
+|---|---|
+| Ventas flash y ofertas por tiempo limitado en Laravel | <a href="https://www.baulphp.com/download/ventas-flash-laravel/" target="_blank" rel="noopener noreferrer">Ver la descarga</a> |
+| Checkout de una sola página en Laravel 12 | <a href="https://www.baulphp.com/blog/checkout-una-sola-pagina-laravel-12/" target="_blank" rel="noopener noreferrer">Leer el artículo</a> |
+| Integrar Mercado Pago en Laravel 12 | <a href="https://www.baulphp.com/blog/integrar-mercado-pago-laravel-12/" target="_blank" rel="noopener noreferrer">Leer el artículo</a> |
+| SEO para ecommerce | <a href="https://www.baulphp.com/blog/seo-para-ecommerce-posicionar-tienda-google/" target="_blank" rel="noopener noreferrer">Leer la guía</a> |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Licencia
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Proyecto de código abierto bajo la licencia <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener noreferrer">MIT</a>.
